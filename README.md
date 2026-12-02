@@ -1,25 +1,18 @@
-# Device Polling Worker (reference version)
+# Device Polling Worker
 
 A .NET 8 worker service that consumes poll messages from a `Channel<T>`, resolves the right
 manufacturer connector, reads whatever the device supports, and upserts one `DeviceState` row per device.
 
 ## Run it
-
-First time only, create the solution file and add both projects:
-
-```
-dotnet new sln -n DevicePolling
-dotnet sln add src/DevicePolling.Worker/DevicePolling.Worker.csproj
-dotnet sln add tests/DevicePolling.Tests/DevicePolling.Tests.csproj
-```
-
-Then:
+From the repository root :
 
 ```
 dotnet build
 dotnet run --project src/DevicePolling.Worker
 dotnet test
 ```
+
+(Or `cd src/DevicePolling.Worker` and run plain `dotnet run`.)
 
 `dotnet run` polls two sample devices three times each, logs each result (VoltEV fails now and then on
 purpose, to show the worker carries on), and exits when the channel is empty.
@@ -38,13 +31,12 @@ purpose, to show the worker carries on), and exits when the channel is empty.
 | Missing capability handled gracefully | `Polling/DeviceStateReader.cs` | `connector is IBatteryLevelReader` checks; unsupported = `null` |
 | Tests | `tests/DevicePolling.Tests` | Factory, upsert, capability handling, worker keeps going after a failure |
 
-## Design choices worth explaining
+## Design choices
 
 - **Null means "not supported"**, not zero: 0% battery and "no battery" are different facts.
 - **`IDbContextFactory`**: the worker is a long-lived singleton; a `DbContext` should be short-lived, so each upsert creates its own.
 - **`DevicePollProcessor` is separate from the worker loop**, so the business steps can be tested without a channel or host.
 - **Bounded channel**: if producers outpace the worker, writers wait instead of using unbounded memory (backpressure).
-- **`TimeProvider`**: .NET 8's built-in clock abstraction, so time can be controlled in tests.
 
 ## What would change in production
 
