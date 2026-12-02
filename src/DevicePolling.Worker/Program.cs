@@ -19,7 +19,7 @@ builder.Services.AddSingleton(channel.Writer);
 // Connectors: each registered as IDeviceConnector; the factory receives them all.
 builder.Services.AddSingleton<IDeviceConnector, AcmeSolarConnector>();
 builder.Services.AddSingleton<IDeviceConnector, VoltEVConnector>();
-builder.Services.AddSingleton<IConnectorFactory, ConnectorFactory>();
+builder.Services.AddSingleton<ConnectorFactory>();
 
 // Persistence: EF Core in-memory database, one short-lived DbContext per operation.
 builder.Services.AddDbContextFactory<DeviceDbContext>(options => options.UseInMemoryDatabase("DeviceStates"));

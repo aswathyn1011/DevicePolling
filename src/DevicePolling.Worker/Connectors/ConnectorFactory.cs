@@ -1,11 +1,7 @@
 using DevicePolling.Worker.Domain;
 
 namespace DevicePolling.Worker.Connectors;
-// factory interface, rest of the application only depends on this interface, not the concrete implementation
-public interface IConnectorFactory
-{
-    IDeviceConnector GetConnector(Manufacturer manufacturer);
-}
+
 
 /// <summary>
 /// Resolves the connector for a manufacturer.
@@ -13,7 +9,7 @@ public interface IConnectorFactory
 /// service provider for anything (no service locator), and its dependencies are visible and testable.
 /// Adding a manufacturer = add an enum value + a connector class + one DI registration.
 /// </summary>
-public sealed class ConnectorFactory : IConnectorFactory
+public sealed class ConnectorFactory
 {
     private readonly IReadOnlyDictionary<Manufacturer, IDeviceConnector> _connectors;
 

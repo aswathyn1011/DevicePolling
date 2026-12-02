@@ -2,7 +2,7 @@ using DevicePolling.Worker.Connectors;
 using DevicePolling.Worker.Domain;
 using DevicePolling.Worker.Messaging;
 using DevicePolling.Worker.Persistence;
-
+            
 namespace DevicePolling.Worker.Polling;
 
 /// <summary>
@@ -11,13 +11,13 @@ namespace DevicePolling.Worker.Polling;
 /// </summary>
 public sealed class DevicePollProcessor
 {
-    private readonly IConnectorFactory _connectorFactory;
+    private readonly ConnectorFactory _connectorFactory;
     private readonly DeviceStateReader _stateReader;
     private readonly IDeviceStateRepository _repository;
     private readonly TimeProvider _timeProvider;
 
     public DevicePollProcessor(
-        IConnectorFactory connectorFactory,
+        ConnectorFactory connectorFactory,
         DeviceStateReader stateReader,
         IDeviceStateRepository repository,
         TimeProvider timeProvider)
